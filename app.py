@@ -32,7 +32,13 @@ DATA_PATH = os.path.join(BASE_DIR, "crime_dataset.csv")
 DB_PATH = "/tmp/database.db" if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "database.db")
 
 # Gemini client
-gemini_client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+gemini_client = None
+api_key = os.environ.get("GEMINI_API_KEY")
+if api_key and api_key.strip() and api_key != "your_gemini_api_key_here":
+    try:
+        gemini_client = genai.Client(api_key=api_key)
+    except Exception as e:
+        print(f"Error initializing Gemini client: {e}")
 
 # Load ML model
 model = le_state = le_crime = None
