@@ -1,0 +1,465 @@
+{% extends "base.html" %}
+{% block title %}Know Your Rights - Legal Aid System{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="hero-section mb-4 bg-gradient-primary">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <div class="hero-content">
+                                <h1 class="display-5 fw-bold text-white mb-3">
+                                    <i class="fas fa-user-shield me-3"></i>Know Your Rights Assessor
+                                </h1>
+                                <p class="lead text-white-50 mb-4">
+                                    Use our interactive assessor to check your rights during police interactions, arrests, or if you face difficulties in filing a complaint.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-center">
+                            <div class="hero-icon">
+                                <i class="fas fa-shield-alt display-1 text-white opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="row g-4">
+        <!-- Interactive Assessor Form -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-light border-0 py-3">
+                    <h5 class="mb-0 text-primary fw-bold">
+                        <i class="fas fa-clipboard-list me-2"></i>Interactive Assessment
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Progress Bar -->
+                    <div class="progress mb-4" style="height: 6px;">
+                        <div id="assessmentProgress" class="progress-bar bg-primary" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                    <form id="rightsForm">
+                        <!-- Step 1: Scenario Selection -->
+                        <div class="step-pane" id="step1">
+                            <h4 class="mb-3 fw-bold">Select the scenario you are facing:</h4>
+                            <p class="text-muted mb-4">Choose the option that best matches your current legal concern to customize the assessment.</p>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="scenario-option p-4 border rounded text-center cursor-pointer h-100" onclick="selectScenario('arrest')">
+                                        <i class="fas fa-handcuffs fa-3x text-primary mb-3"></i>
+                                        <h5 class="fw-bold">Arrest or Detention</h5>
+                                        <p class="text-muted small mb-0">Detained by police, questioning at a station, or facing arrest.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="scenario-option p-4 border rounded text-center cursor-pointer h-100" onclick="selectScenario('fir_refusal')">
+                                        <i class="fas fa-file-excel fa-3x text-danger mb-3"></i>
+                                        <h5 class="fw-bold">FIR Refusal by Police</h5>
+                                        <p class="text-muted small mb-0">Police refusing to register a complaint or First Information Report.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 (Scenario: Arrest) -->
+                        <div class="step-pane d-none" id="step2-arrest">
+                            <h4 class="mb-3 fw-bold">Details about the Detention/Arrest:</h4>
+                            
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">1. Were you informed of the grounds/reason for arrest?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="arrest_grounds" id="grounds_yes" value="yes">
+                                    <label class="btn btn-outline-secondary" for="grounds_yes">Yes, I was informed</label>
+                                    
+                                    <input type="radio" class="btn-check" name="arrest_grounds" id="grounds_no" value="no">
+                                    <label class="btn btn-outline-secondary" for="grounds_no">No, I was not informed</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">2. Has it been more than 24 hours since you/the person were detained?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="arrest_time" id="time_yes" value="yes">
+                                    <label class="btn btn-outline-secondary" for="time_yes">Yes, more than 24 hours</label>
+                                    
+                                    <input type="radio" class="btn-check" name="arrest_time" id="time_no" value="no">
+                                    <label class="btn btn-outline-secondary" for="time_no">No, less than 24 hours</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">3. Does the person detained identify as female?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="arrest_gender" id="gender_yes" value="yes">
+                                    <label class="btn btn-outline-secondary" for="gender_yes">Yes</label>
+                                    
+                                    <input type="radio" class="btn-check" name="arrest_gender" id="gender_no" value="no">
+                                    <label class="btn btn-outline-secondary" for="gender_no">No</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-4 d-none" id="female_arrest_details">
+                                <label class="form-label fw-bold">3a. Was the female arrested/detained after sunset (6 PM) or before sunrise (6 AM)?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="female_night" id="night_yes" value="yes">
+                                    <label class="btn btn-outline-secondary" for="night_yes">Yes, during the night</label>
+                                    
+                                    <input type="radio" class="btn-check" name="female_night" id="night_no" value="no">
+                                    <label class="btn btn-outline-secondary" for="night_no">No, during the day</label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-primary" onclick="goToStep(1)">Back</button>
+                                <button type="button" class="btn btn-primary" onclick="showResults('arrest')">Submit Assessment</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 (Scenario: FIR Refusal) -->
+                        <div class="step-pane d-none" id="step2-fir">
+                            <h4 class="mb-3 fw-bold">Details about the FIR Refusal:</h4>
+                            
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">1. Is the crime of a serious nature (e.g. theft, assault, murder, rape)?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="fir_cognizable" id="cog_yes" value="yes">
+                                    <label class="btn btn-outline-secondary" for="cog_yes">Yes (Cognizable Offense)</label>
+                                    
+                                    <input type="radio" class="btn-check" name="fir_cognizable" id="cog_no" value="no">
+                                    <label class="btn btn-outline-secondary" for="cog_no">No / Unsure (Non-cognizable)</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">2. Did the police give you a written reason or copy of denial?</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="fir_denial_copy" id="copy_yes" value="yes">
+                                    <label class="btn btn-outline-secondary" for="copy_yes">Yes</label>
+                                    
+                                    <input type="radio" class="btn-check" name="fir_denial_copy" id="copy_no" value="no">
+                                    <label class="btn btn-outline-secondary" for="copy_no">No copy was given</label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-primary" onclick="goToStep(1)">Back</button>
+                                <button type="button" class="btn btn-primary" onclick="showResults('fir_refusal')">Submit Assessment</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Assessment Results Pane -->
+                    <div id="resultsPane" class="d-none mt-4">
+                        <hr class="my-4">
+                        <div class="alert alert-info d-flex align-items-center mb-4">
+                            <i class="fas fa-info-circle fa-2x me-3"></i>
+                            <div>
+                                <h5 class="alert-heading fw-bold mb-1">Assessment Generated</h5>
+                                <p class="mb-0 small">Based on your inputs, our system has mapped out your legal protections and remedies under Indian law.</p>
+                            </div>
+                        </div>
+
+                        <div id="rightsContainer" class="mb-4">
+                            <!-- Dynamic Rights Cards will go here -->
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button class="btn btn-outline-secondary me-md-2" type="button" onclick="resetAssessor()">
+                                <i class="fas fa-undo me-1"></i>Start Over
+                            </button>
+                            <button class="btn btn-primary" type="button" onclick="window.print()">
+                                <i class="fas fa-print me-1"></i>Print Rights Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar / Information -->
+        <div class="col-lg-4">
+            <!-- Constitutional Guarantees -->
+            <div class="card shadow-sm border-0 mb-4 bg-light">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3 text-primary">
+                        <i class="fas fa-gavel me-2"></i>Key Constitutional Guarantees
+                    </h5>
+                    
+                    <div class="mb-3 border-bottom pb-3">
+                        <h6 class="fw-bold text-dark mb-1">Article 21: Right to Life & Liberty</h6>
+                        <p class="text-muted small mb-0">No person shall be deprived of life or personal liberty except according to procedure established by law.</p>
+                    </div>
+
+                    <div class="mb-3 border-bottom pb-3">
+                        <h6 class="fw-bold text-dark mb-1">Article 22(1): Right to be Informed</h6>
+                        <p class="text-muted small mb-0">Right to be informed of the grounds of arrest, and right to consult & be defended by a legal practitioner of choice.</p>
+                    </div>
+
+                    <div class="mb-0">
+                        <h6 class="fw-bold text-dark mb-1">Article 22(2): Right to Magistrate</h6>
+                        <p class="text-muted small mb-0">Every arrested person must be produced before the nearest magistrate within 24 hours of arrest, excluding travel time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Precedents -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3 text-success">
+                        <i class="fas fa-landmark me-2"></i>Landmark Guidelines
+                    </h5>
+                    
+                    <div class="mb-3">
+                        <h6 class="fw-bold text-dark mb-1">D.K. Basu v. State of West Bengal</h6>
+                        <p class="text-muted small mb-1">Guidelines for arrest procedures:</p>
+                        <ul class="text-muted small ps-3 mb-0">
+                            <li>Police must wear clear, visible name tags.</li>
+                            <li>Arrest memo must be prepared at the time of arrest.</li>
+                            <li>A friend/family member must be informed within 8-12 hours.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold text-dark mb-1">Lalita Kumari v. Govt. of UP</h6>
+                        <p class="text-muted small mb-1">Guidelines for FIR registration:</p>
+                        <ul class="text-muted small ps-3 mb-0">
+                            <li>Registration of FIR is mandatory under Section 154 CrPC if the info discloses a cognizable offense.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.scenario-option {
+    transition: all 0.3s ease;
+    background: #ffffff;
+    border-width: 2px !important;
+}
+
+.scenario-option:hover {
+    border-color: #0d6efd !important;
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,0.08);
+}
+
+.scenario-option.active {
+    border-color: #0d6efd !important;
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.rights-card {
+    border-left: 5px solid;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.rights-card.violation {
+    border-left-color: #dc3545;
+}
+
+.rights-card.guarantee {
+    border-left-color: #198754;
+}
+
+.rights-card.remedy {
+    border-left-color: #ffc107;
+}
+</style>
+
+<script>
+let currentScenario = '';
+
+function selectScenario(scenario) {
+    currentScenario = scenario;
+    document.querySelectorAll('.scenario-option').forEach(el => el.classList.remove('active'));
+    
+    // Toggle active state
+    if (scenario === 'arrest') {
+        event.currentTarget.classList.add('active');
+        document.getElementById('step2-arrest').classList.remove('d-none');
+        document.getElementById('step2-fir').classList.add('d-none');
+    } else {
+        event.currentTarget.classList.add('active');
+        document.getElementById('step2-fir').classList.remove('d-none');
+        document.getElementById('step2-arrest').classList.add('d-none');
+    }
+    
+    document.getElementById('assessmentProgress').style.width = '60%';
+}
+
+function goToStep(step) {
+    if (step === 1) {
+        document.getElementById('step1').classList.remove('d-none');
+        document.getElementById('step2-arrest').classList.add('d-none');
+        document.getElementById('step2-fir').classList.add('d-none');
+        document.getElementById('resultsPane').classList.add('d-none');
+        document.getElementById('assessmentProgress').style.width = '25%';
+    }
+}
+
+// Watch gender option to show female-specific night arrest details
+document.querySelectorAll('input[name="arrest_gender"]').forEach(input => {
+    input.addEventListener('change', function() {
+        console.log("Gender changed: ", this.value);
+    });
+});
+
+// Since Bootstrap / browser event binding on radio buttons inside loop:
+document.addEventListener('change', function(e) {
+    if (e.target && e.target.name === 'arrest_gender') {
+        const detailsDiv = document.getElementById('female_arrest_details');
+        if (e.target.value === 'yes') {
+            detailsDiv.classList.remove('d-none');
+        } else {
+            detailsDiv.classList.add('d-none');
+        }
+    }
+});
+
+function showResults(scenario) {
+    const rightsContainer = document.getElementById('rightsContainer');
+    rightsContainer.innerHTML = ''; // Clear previous results
+    
+    let html = '';
+    
+    if (scenario === 'arrest') {
+        const grounds = document.querySelector('input[name="arrest_grounds"]:checked')?.value;
+        const time24 = document.querySelector('input[name="arrest_time"]:checked')?.value;
+        const gender = document.querySelector('input[name="arrest_gender"]:checked')?.value;
+        const femaleNight = document.querySelector('input[name="female_night"]:checked')?.value;
+        
+        // Ground validation
+        if (grounds === 'no') {
+            html += `
+                <div class="rights-card violation">
+                    <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Violation of Article 22(1) & Section 50 CrPC</h5>
+                    <p class="mb-0">You have a fundamental right to be informed of the exact grounds of your arrest. Arrest without informing grounds is illegal.</p>
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="rights-card guarantee">
+                    <h5 class="text-success fw-bold"><i class="fas fa-check-circle me-2"></i>Right to grounds of arrest satisfied</h5>
+                    <p class="mb-0">Section 50 of Criminal Procedure Code (CrPC) mandates that the police must inform you of the full details of the offense and if the offense is bail-eligible.</p>
+                </div>
+            `;
+        }
+        
+        // 24 Hour validation
+        if (time24 === 'yes') {
+            html += `
+                <div class="rights-card violation">
+                    <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Violation of Section 57 CrPC & Article 22(2)</h5>
+                    <p class="mb-0">No person arrested can be detained for more than 24 hours without being produced before a Judicial Magistrate. If you have been held longer, this is a case of illegal detention.</p>
+                    <div class="mt-2 text-warning fw-bold small"><i class="fas fa-lightbulb me-1"></i>Remedy: Immediately file a Habeas Corpus petition in the High Court or Supreme Court.</div>
+                </div>
+            `;
+        }
+        
+        // Gender validation
+        if (gender === 'yes') {
+            html += `
+                <div class="rights-card guarantee">
+                    <h5 class="text-success fw-bold"><i class="fas fa-check-circle me-2"></i>Special Protections for Women (Section 51(2) CrPC)</h5>
+                    <p class="mb-0">A female suspect can only be searched by a female police officer with strict regard to decency. She also has the right to free legal counsel.</p>
+                </div>
+            `;
+            
+            if (femaleNight === 'yes') {
+                html += `
+                    <div class="rights-card violation">
+                        <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Violation of Section 46(4) CrPC</h5>
+                        <p class="mb-0">Under Indian law, no female can be arrested after sunset (6 PM) and before sunrise (6 AM) except in exceptional circumstances with the prior permission of a Judicial Magistrate of First Class.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Standard Rights addition
+        html += `
+            <div class="rights-card remedy">
+                <h5 class="text-warning-emphasis fw-bold"><i class="fas fa-shield me-2"></i>Important Next Steps & Rights</h5>
+                <ul class="mb-0 ps-3">
+                    <li><strong>Right to consult a lawyer:</strong> You can meet and consult a legal representative of your choice during interrogation.</li>
+                    <li><strong>Right to medical examination:</strong> Under Section 54 CrPC, you have the right to request a medical examination by a government medical officer to document any physical condition/injuries.</li>
+                    <li><strong>Right to remain silent:</strong> You cannot be forced to confess. Admissions made to police officers are not admissible in court under Section 25 of the Indian Evidence Act.</li>
+                </ul>
+            </div>
+        `;
+        
+    } else if (scenario === 'fir_refusal') {
+        const cognizable = document.querySelector('input[name="fir_cognizable"]:checked')?.value;
+        const denialCopy = document.querySelector('input[name="fir_denial_copy"]:checked')?.value;
+        
+        if (cognizable === 'yes') {
+            html += `
+                <div class="rights-card violation">
+                    <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Mandatory FIR Registration Violation (Section 154 CrPC)</h5>
+                    <p class="mb-0">According to the Supreme Court judgment in <em>Lalita Kumari v. Govt. of UP</em>, police are legally bound to register an FIR immediately if the information discloses a cognizable offense.</p>
+                </div>
+            `;
+            
+            html += `
+                <div class="rights-card remedy">
+                    <h5 class="text-warning-emphasis fw-bold"><i class="fas fa-shield-alt me-2"></i>Legally Prescribed Remedies:</h5>
+                    <ol class="mb-0 ps-3">
+                        <li><strong>Section 154(3) CrPC:</strong> Send the complaint in writing by registered post to the Superintendent of Police (SP). If satisfied, the SP will investigate or direct the investigation.</li>
+                        <li><strong>Section 156(3) CrPC:</strong> File a private complaint before the local Judicial Magistrate, requesting the magistrate to direct the police to register the FIR and investigate.</li>
+                        <li><strong>Zero FIR:</strong> If the incident happened outside the jurisdiction of the police station, they must still register a "Zero FIR" and transfer it to the appropriate station. They cannot refuse.</li>
+                    </ol>
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="rights-card guarantee">
+                    <h5 class="text-success fw-bold"><i class="fas fa-check-circle me-2"></i>Non-Cognizable Offense Procedure (Section 155 CrPC)</h5>
+                    <p class="mb-0">For minor/non-cognizable offenses, police cannot investigate or arrest without a warrant from a Magistrate. They will enter the details in the NCR (Non-Cognizable Register) and guide you to approach the court.</p>
+                </div>
+            `;
+        }
+        
+        if (denialCopy === 'no') {
+            html += `
+                <div class="rights-card violation">
+                    <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Violation of Section 154(2) CrPC</h5>
+                    <p class="mb-0">A copy of the registered FIR (or reason for refusal, if applicable) must be given to the informant free of cost immediately. Refusing to do so violates standard police procedural codes.</p>
+                </div>
+            `;
+        }
+    }
+    
+    rightsContainer.innerHTML = html;
+    document.getElementById('resultsPane').classList.remove('d-none');
+    document.getElementById('assessmentProgress').style.width = '100%';
+    
+    // Smooth scroll to results
+    document.getElementById('resultsPane').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetAssessor() {
+    document.getElementById('rightsForm').reset();
+    document.getElementById('resultsPane').classList.add('d-none');
+    document.querySelectorAll('.scenario-option').forEach(el => el.classList.remove('active'));
+    document.getElementById('female_arrest_details').classList.add('d-none');
+    goToStep(1);
+}
+</script>
+{% endblock %}

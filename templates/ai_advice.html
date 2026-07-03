@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}AI Legal Advisor - Legal Aid System{% endblock %}
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg mb-4">
+                <div class="card-header text-white" style="background: linear-gradient(135deg, #198754, #146c43); padding: 25px;">
+                    <h2 class="mb-1"><i class="fas fa-robot me-2"></i>AI Legal Assistant</h2>
+                    <p class="lead mb-0">Powered by Groq — Ask any legal question about Indian law, IPC sections, or your rights</p>
+                </div>
+                <div class="card-body" style="padding: 30px;">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label for="query" class="form-label fw-bold">Your Legal Question</label>
+                            <textarea class="form-control form-control-lg" id="query" name="query" rows="5"
+                                placeholder="e.g. What are my rights if I am arrested? What is the punishment for theft under IPC? How do I file an FIR?"
+                                required>{{ query or '' }}</textarea>
+                            <small class="text-muted"><i class="fas fa-info-circle me-1"></i>Be as specific as possible for better guidance</small>
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                            <a href="/dashboard" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Get AI Legal Advice
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            {% if response %}
+            <div class="card shadow-lg border-success">
+                <div class="card-header bg-success text-white" style="padding: 15px 25px;">
+                    <h5 class="mb-0"><i class="fas fa-balance-scale me-2"></i>AI Legal Guidance</h5>
+                </div>
+                <div class="card-body" style="padding: 25px;">
+                    <div class="alert alert-light border mb-3">
+                        <strong><i class="fas fa-question-circle me-2 text-primary"></i>Your Question:</strong>
+                        <p class="mb-0 mt-1">{{ query }}</p>
+                    </div>
+                    <div class="ai-response" style="
+                        background: #f8f9fa;
+                        border-left: 4px solid #198754;
+                        padding: 20px;
+                        border-radius: 0 8px 8px 0;
+                        white-space: pre-wrap;
+                        font-size: 0.95rem;
+                        line-height: 1.7;
+                    ">{{ response }}</div>
+                    <div class="alert alert-warning mt-3 mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Disclaimer:</strong> This AI-generated guidance is for informational purposes only. Please consult a qualified lawyer for formal legal advice.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-light"><h6 class="mb-0"><i class="fas fa-lightbulb me-2 text-warning"></i>Example Questions</h6></div>
+                <div class="card-body">
+                    <div class="row g-2">
+                        {% for q in [
+                            "What are my rights when arrested by police in India?",
+                            "What is the punishment for cheating under IPC Section 420?",
+                            "How do I file an FIR for domestic violence?",
+                            "What is the difference between bailable and non-bailable offences?",
+                            "What legal action can I take if someone threatens me?",
+                            "What are the steps to get bail in a murder case?"
+                        ] %}
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-primary btn-sm w-100 text-start example-btn" type="button"
+                                    onclick="document.getElementById('query').value='{{ q }}'; document.getElementById('query').scrollIntoView();">
+                                <i class="fas fa-chevron-right me-1"></i>{{ q }}
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

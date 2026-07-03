@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Describe Your Issue - Legal Aid System{% endblock %}
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header Card -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-primary text-white" style="padding: 25px;">
+                    <h2 class="mb-2">
+                        <i class="fas fa-comments me-3"></i>Describe Your Legal Issue
+                    </h2>
+                    <p class="lead mb-0">Tell us what happened and we'll identify the relevant legal issues and consequences</p>
+                </div>
+
+                <div class="card-body" style="padding: 30px;">
+                    <!-- Information Alert -->
+                    <div class="alert alert-info border-left border-4 border-info mb-4">
+                        <h6 class="alert-heading mb-2">
+                            <i class="fas fa-lightbulb me-2"></i>How to Describe Your Issue
+                        </h6>
+                        <ul class="mb-0 small">
+                            <li>Be specific and include relevant details</li>
+                            <li>Mention what happened, when, and to whom</li>
+                            <li>Include any injuries, property damage, or threats involved</li>
+                            <li>The more details you provide, the better we can help identify the issue</li>
+                        </ul>
+                    </div>
+
+                    <!-- Form -->
+                    <form method="POST" class="needs-validation">
+                        <div class="mb-4">
+                            <label for="problem_description" class="form-label">
+                                <strong>Describe Your Problem</strong>
+                                <span class="text-danger">*</span>
+                            </label>
+                            <textarea 
+                                class="form-control form-control-lg" 
+                                id="problem_description" 
+                                name="problem_description" 
+                                rows="8" 
+                                placeholder="Example: My neighbor hit me during an argument. I have bruises on my arm and shoulder. It happened yesterday at around 5 PM. There were two witnesses present."
+                                required
+                                style="border-color: #0d6efd; box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);">
+                            </textarea>
+                            <small class="form-text text-muted">
+                                <i class="fas fa-info-circle me-1"></i>Include as many relevant details as possible
+                            </small>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                            <a href="/dashboard" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-search me-2"></i>Find Relevant Issues & Consequences
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Example Issues Card -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-light" style="padding: 20px;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clipboard-list me-2"></i>Example Issues
+                    </h5>
+                </div>
+                <div class="card-body" style="padding: 20px;">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="alert alert-light border p-3 mb-0">
+                                <h6 class="text-primary mb-2">
+                                    <i class="fas fa-fist-raised me-2"></i>Physical Assault
+                                </h6>
+                                <small>Someone hit or attacked you causing injury</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-light border p-3 mb-0">
+                                <h6 class="text-primary mb-2">
+                                    <i class="fas fa-lock-open me-2"></i>Theft
+                                </h6>
+                                <small>Someone stole your personal belongings or property</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-light border p-3 mb-0">
+                                <h6 class="text-primary mb-2">
+                                    <i class="fas fa-comments-dollar me-2"></i>Fraud/Cheating
+                                </h6>
+                                <small>You were deceived in a financial or contractual matter</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-light border p-3 mb-0">
+                                <h6 class="text-primary mb-2">
+                                    <i class="fas fa-exclamation-circle me-2"></i>Threats/Intimidation
+                                </h6>
+                                <small>Someone threatened you with harm or property damage</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    textarea:focus {
+        border-color: #0d6efd !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Issue Analysis - Legal Aid System{% endblock %}
+{% block content %}
+<div class="container mt-5 mb-5">
+    <!-- Analysis Summary -->
+    <div class="row mb-4">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-sm bg-gradient-primary text-white border-0">
+                <div class="card-body text-center py-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-chart-line me-2"></i>Analysis Complete
+                    </h4>
+                    <p class="mb-0 fs-5">Found {{ matches|length }} relevant IPC section{{ 's' if matches|length != 1 else '' }} based on your description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matching Issues Results -->
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <h3 class="mb-4">
+                <i class="fas fa-list-ul me-2"></i>Relevant Issues Found ({{ matches|length }})
+            </h3>
+
+            {% if matches %}
+                {% for match in matches %}
+                    <div class="card shadow-lg mb-4 border-left border-4" style="border-left-color: {% if match.score >= 3 %}#dc3545{% elif match.score >= 2 %}#fd7e14{% else %}#0d6efd{% endif %};">
+                        <div class="card-header" style="background: linear-gradient(135deg, {% if match.score >= 3 %}#dc3545{% elif match.score >= 2 %}#fd7e14{% else %}#0d6efd{% endif %} 0%, {% if match.score >= 3 %}#b02a37{% elif match.score >= 2 %}#e8680f{% else %}#0a58ca{% endif %} 100%); padding: 20px; color: white;">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4 class="mb-1">
+                                        <i class="fas fa-gavel me-2"></i>IPC Section {{ match.details.section }}
+                                    </h4>
+                                    <h5 class="text-white mb-2">{{ match.details.crime }}</h5>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-exclamation-triangle me-2" style="color: {% if match.score >= 3 %}#ff6b6b{% elif match.score >= 2 %}#ffa726{% else %}#42a5f5{% endif %}"></i>
+                                        <span class="badge bg-white text-dark fw-bold">
+                                            {% if match.score >= 3 %}High Severity{% elif match.score >= 2 %}Medium Severity{% else %}Low Severity{% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="mb-2">
+                                        <small class="text-white-50">Match Strength</small>
+                                        <div class="progress" style="width: 120px; height: 8px; background-color: rgba(255,255,255,0.3);">
+                                            <div class="progress-bar" role="progressbar" style="width: {{ (match.score / (match.score + 1)) * 100 }}%; background-color: {% if match.score >= 3 %}#ff6b6b{% elif match.score >= 2 %}#ffa726{% else %}#42a5f5{% endif %};"></div>
+                                        </div>
+                                        <small class="text-white">{{ match.score }}/{{ match.score + 1 }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body" style="padding: 25px;">
+                            <!-- Matched Keywords -->
+                            <div class="mb-4">
+                                <h6 class="text-primary mb-3">
+                                    <i class="fas fa-search me-2"></i>Keywords That Matched Your Description
+                                </h6>
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for keyword in match.matched_keywords %}
+                                        <span class="badge bg-gradient-success text-white px-3 py-2 shadow-sm" style="font-size: 13px; border-radius: 20px;">
+                                            <i class="fas fa-check me-1"></i>{{ keyword }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <!-- Punishment Info -->
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-danger bg-opacity-10 border border-danger">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-danger mb-2">
+                                                <i class="fas fa-lock me-2"></i>Imprisonment
+                                            </h6>
+                                            <p class="card-text fw-bold text-dark">{{ match.details.imprisonment }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-warning bg-opacity-10 border border-warning">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-warning mb-2">
+                                                <i class="fas fa-rupee-sign me-2"></i>Fine
+                                            </h6>
+                                            <p class="card-text fw-bold text-dark">{{ match.details.fine }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-4">
+                                <h6 class="text-dark mb-2">
+                                    <i class="fas fa-file-alt me-2"></i>Legal Description
+                                </h6>
+                                <div class="alert alert-light border border-info bg-info bg-opacity-10 p-3 mb-0">
+                                    <p class="mb-0">{{ match.details.description }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Info -->
+                            {% if match.details.details %}
+                            <div class="mb-4">
+                                <h6 class="text-dark mb-2">
+                                    <i class="fas fa-info-circle me-2"></i>What This Means
+                                </h6>
+                                <div class="alert alert-light border border-primary bg-primary bg-opacity-10 p-3 mb-0">
+                                    <p class="mb-0">{{ match.details.details }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- View Full Details Button -->
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="/ipc/{{ match.details.section }}" class="btn btn-primary btn-lg shadow-sm">
+                                    <i class="fas fa-external-link-alt me-2"></i>View Complete Legal Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+
+                <!-- Important Notice -->
+                <div class="alert alert-warning border-3 border-warning mt-5" style="padding: 25px;">
+                    <h6 class="alert-heading mb-3 text-danger fs-5">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Important Legal Notice
+                    </h6>
+                    <ul class="mb-0">
+                        <li><strong>This is for informational purposes only.</strong> The information above is based on your description and keyword matching.</li>
+                        <li><strong>Consult a qualified lawyer</strong> for actual legal advice and case evaluation.</li>
+                        <li>The actual charge and punishment may vary based on evidence, investigation, and court discretion.</li>
+                        <li>Multiple charges may apply to a single incident depending on the circumstances.</li>
+                        <li>Factors like prior record, intent, and aggravating circumstances can affect sentencing.</li>
+                    </ul>
+                </div>
+
+            {% else %}
+                <div class="alert alert-info border-4 border-info p-4">
+                    <h5 class="alert-heading mb-3">
+                        <i class="fas fa-search me-2"></i>No Direct Matches Found
+                    </h5>
+                    <p>We couldn't find matching issues based on your description. This could mean:</p>
+                    <ul class="mb-2">
+                        <li>Your issue might be civil rather than criminal</li>
+                        <li>The description needs more specific details</li>
+                        <li>It might involve a crime not in our current database</li>
+                    </ul>
+                    <p class="mb-0">
+                        <strong>Recommendation:</strong> Try describing your issue again with more specific details, or 
+                        <a href="/dashboard" class="alert-link">contact a legal professional</a> for guidance.
+                    </p>
+                </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-between mt-5">
+                <a href="/describe-issue" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Describe Another Issue
+                </a>
+                <a href="/dashboard" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-home me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left {
+        border-left: 4px solid !important;
+    }
+    
+    .card {
+        transition: all 0.3s ease-in-out;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+    }
+    
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    
+    .progress {
+        border-radius: 10px;
+    }
+    
+    .badge {
+        border-radius: 20px;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .card {
+        animation: fadeInUp 0.6s ease-out;
+    }
+</style>
+{% endblock %}

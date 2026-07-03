@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}IPC Section {{ details.section }} - Legal Aid System{% endblock %}
+{% block content %}
+
+<div class="container mt-5">
+    <!-- Back Button -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <a href="/dashboard" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-11">
+            <!-- Main IPC Section Card -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-danger text-white" style="padding: 25px;">
+                    <h2 class="mb-2">
+                        <i class="fas fa-gavel me-3"></i>IPC Section {{ details.section }}
+                    </h2>
+                    <h4 class="text-white mb-0">{{ details.crime }}</h4>
+                </div>
+
+                <div class="card-body" style="padding: 30px;">
+                    <!-- Punishment Details Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light border-left border-4 border-danger h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-danger mb-3">
+                                        <i class="fas fa-lock me-2"></i>Imprisonment
+                                    </h6>
+                                    <p class="card-text h5 fw-bold text-dark">{{ details.imprisonment }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light border-left border-4 border-warning h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-warning mb-3">
+                                        <i class="fas fa-rupee-sign me-2"></i>Maximum Fine
+                                    </h6>
+                                    <p class="card-text h5 fw-bold text-dark">{{ details.fine }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bail Information -->
+                    {% if details.get('bail') %}
+                    <div class="alert alert-info border-left border-4 border-info mb-4">
+                        <h6 class="alert-heading mb-2">
+                            <i class="fas fa-check-circle me-2"></i>Bail Information
+                        </h6>
+                        <p class="mb-1"><strong>Bail Eligible:</strong> {{ details.bail.eligible }}</p>
+                        {% if details.bail.get('info') %}
+                        <p class="mb-0"><strong>Details:</strong> {{ details.bail.info }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Official Description -->
+                    <div class="mb-4">
+                        <h6 class="text-dark mb-3">
+                            <i class="fas fa-file-alt me-2"></i>Legal Description
+                        </h6>
+                        <div class="alert alert-light border border-info bg-info bg-opacity-10 p-4">
+                            <p class="mb-0 text-dark">{{ details.description }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Information -->
+                    {% if details.details %}
+                    <div class="mb-4">
+                        <h6 class="text-dark mb-3">
+                            <i class="fas fa-info-circle me-2"></i>What This Means
+                        </h6>
+                        <div class="alert alert-light border border-primary bg-primary bg-opacity-10 p-4">
+                            <p class="mb-0 text-dark">{{ details.details }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Sentencing Factors -->
+                    {% if details.get('sentencing_factors') %}
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light border-left border-4 border-danger">
+                                <div class="card-body">
+                                    <h6 class="card-title text-danger mb-2">
+                                        <i class="fas fa-arrow-up me-2"></i>Aggravating Factors (May Increase Sentence)
+                                    </h6>
+                                    <ul class="mb-0 small">
+                                        {% for factor in details.sentencing_factors.aggravating %}
+                                            <li>{{ factor }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light border-left border-4 border-success">
+                                <div class="card-body">
+                                    <h6 class="card-title text-success mb-2">
+                                        <i class="fas fa-arrow-down me-2"></i>Mitigating Factors (May Reduce Sentence)
+                                    </h6>
+                                    <ul class="mb-0 small">
+                                        {% for factor in details.sentencing_factors.mitigating %}
+                                            <li>{{ factor }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- User Rights -->
+                    {% if details.get('rights') %}
+                    <div class="mb-4">
+                        <h6 class="text-dark mb-3">
+                            <i class="fas fa-shield-alt me-2"></i>Your Legal Rights
+                        </h6>
+                        <div class="alert alert-success border-left border-4 border-success bg-success bg-opacity-10 p-4">
+                            <ul class="mb-0">
+                                {% for right in details.rights %}
+                                    <li class="mb-2"><strong>{{ right }}</strong></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Legal Process -->
+                    {% if details.get('legal_process') %}
+                    <div class="mb-4">
+                        <h6 class="text-dark mb-3">
+                            <i class="fas fa-tasks me-2"></i>Legal Process Timeline
+                        </h6>
+                        <div class="alert alert-light border border-secondary p-3">
+                            <p class="mb-0 text-dark"><code>{{ details.legal_process }}</code></p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Important Notice -->
+                    <div class="alert alert-warning border-3 border-warning" style="padding: 20px;">
+                        <h6 class="alert-heading mb-3 text-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Important Legal Notice
+                        </h6>
+                        <ul class="mb-0 small">
+                            <li>This information is for <strong>educational and reference purposes only</strong>.</li>
+                            <li><strong>Please consult with a qualified legal expert or advocate</strong> for accurate legal advice specific to your case.</li>
+                            <li>The actual punishment may vary based on circumstances, aggravating factors, and court discretion.</li>
+                            <li>First-time offenders, mitigating circumstances, and good conduct can significantly affect sentencing.</li>
+                            <li>Multiple charges may apply to a single incident depending on the circumstances.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-5">
+                <a href="/dashboard" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-home me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left {
+        border-left: 4px solid !important;
+    }
+    
+    .card {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+    }
+    
+    code {
+        background-color: #f5f5f5;
+        padding: 10px;
+        border-radius: 5px;
+        display: block;
+        font-size: 12px;
+        word-break: break-all;
+    }
+</style>
+{% endblock %}

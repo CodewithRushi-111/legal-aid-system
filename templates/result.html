@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result - Legal Aid System{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-success shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-check-circle me-2"></i>Prediction Result</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success" role="alert">
+                    <h5 class="alert-heading">Predicted IPC Section: {{ ipc }}</h5>
+                    <p>Based on the provided crime details, the relevant IPC section has been predicted.</p>
+                    <a href="/ipc/{{ ipc }}" class="btn btn-sm btn-info mt-2">
+                        <i class="fas fa-eye me-2"></i>View IPC Details & Punishment
+                    </a>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">Crime Details</h6>
+                                <p class="mb-2"><strong>State:</strong> {{ state }}</p>
+                                <p class="mb-2"><strong>Crime Type:</strong> {{ crime }}</p>
+                                <p class="mb-2"><strong>Year:</strong> {{ year }}</p>
+                                <p class="mb-0"><strong>Crime Count:</strong> {{ count }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-info text-white">
+                            <div class="card-body text-center">
+                                <h2 class="mb-2">{{ ipc }}</h2>
+                                <p class="mb-0">IPC Section</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>Note:</strong> This prediction is based on historical crime data and machine learning models. Please consult with legal experts for accurate legal advice.
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="/predict" class="btn btn-primary">
+                        <i class="fas fa-search me-2"></i>Make Another Prediction
+                    </a>
+                    <a href="/dashboard" class="btn btn-secondary">
+                        <i class="fas fa-home me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

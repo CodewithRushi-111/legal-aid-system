@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% block title %}AI-Powered FIR Draft — Legal Scan{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <!-- Page Header -->
+      <div class="card shadow-lg mb-4 border-0">
+        <div class="card-header text-white d-flex align-items-center gap-3"
+             style="background: linear-gradient(135deg,#1a3a5c,#2d6a9f); padding:22px 28px;">
+          <i class="fas fa-robot fa-2x"></i>
+          <div>
+            <h4 class="mb-0 fw-bold">AI-Powered FIR Draft</h4>
+            <p class="mb-0 opacity-75 small">Describe what happened — AI drafts a legally formatted complaint with IPC sections</p>
+          </div>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="alert alert-warning d-flex gap-2 align-items-start mb-4">
+            <i class="fas fa-exclamation-triangle mt-1 flex-shrink-0"></i>
+            <span class="small">This AI draft is for reference and self-help only. For official FIR submission, visit your local police station or consult a qualified advocate.</span>
+          </div>
+
+          <!-- ── Step 1: Details Form ─────────────────────────────────── -->
+          <h6 class="text-uppercase text-muted fw-bold mb-3 letter-spacing-1">
+            <span class="badge bg-primary rounded-pill me-2">1</span>Your Details
+          </h6>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="complainant_name" placeholder="Your full legal name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Phone Number</label>
+              <input type="tel" class="form-control" id="complainant_phone" placeholder="10-digit mobile number">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Your Address <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="complainant_address" rows="2" placeholder="House no., street, city, PIN code" required></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Police Station <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="police_station" placeholder="Nearest police station name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">State <span class="text-danger">*</span></label>
+              <select class="form-select" id="state" required>
+                <option value="">Select state…</option>
+                {% for s in states %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <hr class="my-3">
+
+          <h6 class="text-uppercase text-muted fw-bold mb-3">
+            <span class="badge bg-primary rounded-pill me-2">2</span>Accused &amp; Incident
+          </h6>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Accused Name / Description</label>
+              <input type="text" class="form-control" id="accused_name" placeholder="Full name or 'Unknown'">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Date of Incident</label>
+              <input type="date" class="form-control" id="incident_date">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Time (approx.)</label>
+              <input type="time" class="form-control" id="incident_time">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Location of Incident <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="incident_location" placeholder="Street / landmark / area where it happened" required>
+            </div>
+          </div>
+
+          <hr class="my-3">
+
+          <h6 class="text-uppercase text-muted fw-bold mb-3">
+            <span class="badge bg-danger rounded-pill me-2">3</span>Describe What Happened
+          </h6>
+          <p class="text-muted small mb-2">Write in plain language — AI will convert this into a formal legal complaint.</p>
+
+          <textarea class="form-control mb-3" id="incident_description" rows="6"
+            placeholder="Example: On the night of 15th April, three men broke into my house at 10 PM. They threatened me with a knife, took my laptop, gold jewellery worth ₹2 lakhs, and ₹15,000 cash. I recognised one of them as my neighbour Rahul Sharma. They left before I could call police..."
+            required></textarea>
+
+          <div class="d-grid">
+            <button type="button" class="btn btn-primary btn-lg fw-semibold" id="generateBtn" onclick="generateDraft()">
+              <i class="fas fa-magic me-2"></i>Generate AI FIR Draft
+            </button>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div id="loadingBlock" class="text-center py-5 d-none">
+            <div class="spinner-border text-primary mb-3" style="width:3rem;height:3rem;"></div>
+            <p class="text-muted fw-semibold">AI is drafting your FIR in legal language…</p>
+            <p class="text-muted small">Identifying applicable IPC sections and formatting the complaint.</p>
+          </div>
+
+          <!-- Error block -->
+          <div id="errorBlock" class="alert alert-danger mt-3 d-none"></div>
+        </div><!-- /card-body -->
+      </div><!-- /card -->
+
+
+      <!-- ── Step 2: AI Draft Preview (hidden until generated) ─────────── -->
+      <div id="draftSection" class="d-none">
+        <div class="card shadow-lg border-0 mb-4">
+          <div class="card-header text-white d-flex justify-content-between align-items-center"
+               style="background: linear-gradient(135deg,#155724,#28a745); padding:18px 24px;">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle fa-lg"></i>
+              <span class="fw-bold">AI Draft Ready</span>
+            </div>
+            <div id="urgencyBadge"></div>
+          </div>
+
+          <div class="card-body p-4">
+
+            <!-- IPC Sections -->
+            <h6 class="fw-bold mb-2"><i class="fas fa-balance-scale me-2 text-primary"></i>Applicable IPC Sections</h6>
+            <div id="ipcBadgesContainer" class="mb-4"></div>
+
+            <!-- Editable Narrative -->
+            <h6 class="fw-bold mb-1"><i class="fas fa-file-alt me-2 text-primary"></i>Formal Complaint Narrative</h6>
+            <p class="text-muted small mb-2">You can edit the draft below before downloading.</p>
+            <textarea class="form-control font-monospace" id="narrativeEditor" rows="12"
+                      style="font-size:0.88rem; line-height:1.7;"></textarea>
+
+            <!-- Relief Sought -->
+            <div class="mt-4">
+              <h6 class="fw-bold mb-1"><i class="fas fa-hand-holding-usd me-2 text-primary"></i>Relief Sought</h6>
+              <textarea class="form-control" id="reliefEditor" rows="2"></textarea>
+            </div>
+
+            <!-- Hidden form that submits to /generate_document -->
+            <form method="POST" action="/generate_document" id="downloadForm" class="mt-4">
+              <input type="hidden" name="complainant_name"    id="h_name">
+              <input type="hidden" name="complainant_phone"   id="h_phone">
+              <input type="hidden" name="complainant_address" id="h_address">
+              <input type="hidden" name="police_station"      id="h_station">
+              <input type="hidden" name="state"               id="h_state">
+              <input type="hidden" name="accused_name"        id="h_accused">
+              <input type="hidden" name="incident_date"       id="h_date">
+              <input type="hidden" name="incident_location"   id="h_location">
+              <input type="hidden" name="ai_subject"          id="h_subject">
+              <input type="hidden" name="ai_nature"           id="h_nature">
+              <input type="hidden" name="ai_narrative"        id="h_narrative">
+              <input type="hidden" name="ai_ipc_sections"     id="h_ipc">
+              <input type="hidden" name="ai_relief"           id="h_relief">
+
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-success btn-lg flex-grow-1 fw-semibold"
+                        onclick="syncHiddenFields()">
+                  <i class="fas fa-file-pdf me-2"></i>Download FIR as PDF
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-lg" onclick="resetForm()">
+                  <i class="fas fa-redo me-2"></i>Start Over
+                </button>
+              </div>
+            </form>
+
+          </div><!-- /card-body -->
+        </div><!-- /card -->
+
+        <!-- IPC Details quick-reference -->
+        <div id="ipcDetailCards" class="row g-3 mb-4"></div>
+      </div><!-- /draftSection -->
+
+    </div><!-- /col -->
+  </div><!-- /row -->
+</div><!-- /container -->
+
+<script>
+let currentDraft = null;
+
+async function generateDraft() {
+  // Validate required fields
+  const required = ['complainant_name','complainant_address','police_station','state','incident_location','incident_description'];
+  for (const id of required) {
+    if (!document.getElementById(id).value.trim()) {
+      document.getElementById(id).classList.add('is-invalid');
+      document.getElementById(id).focus();
+      return;
+    }
+    document.getElementById(id).classList.remove('is-invalid');
+  }
+
+  const btn = document.getElementById('generateBtn');
+  const loader = document.getElementById('loadingBlock');
+  const errBlock = document.getElementById('errorBlock');
+  const draftSection = document.getElementById('draftSection');
+
+  btn.disabled = true;
+  loader.classList.remove('d-none');
+  errBlock.classList.add('d-none');
+  draftSection.classList.add('d-none');
+
+  try {
+    const resp = await fetch('/generate_fir_draft', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        incident_description: document.getElementById('incident_description').value.trim(),
+        location: document.getElementById('incident_location').value.trim() + ', ' + document.getElementById('state').value,
+      }),
+    });
+    const data = await resp.json();
+
+    if (!resp.ok || data.error) {
+      throw new Error(data.error || 'Server error');
+    }
+
+    currentDraft = data.draft;
+    renderDraft(currentDraft);
+    draftSection.classList.remove('d-none');
+    draftSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  } catch (err) {
+    errBlock.textContent = 'Error: ' + err.message;
+    errBlock.classList.remove('d-none');
+  } finally {
+    loader.classList.add('d-none');
+    btn.disabled = false;
+  }
+}
+
+function renderDraft(draft) {
+  // Urgency badge
+  const urgencyColors = { HIGH: 'danger', MEDIUM: 'warning text-dark', LOW: 'success' };
+  const urgency = draft.urgency || 'MEDIUM';
+  document.getElementById('urgencyBadge').innerHTML =
+    `<span class="badge bg-${urgencyColors[urgency] || 'secondary'} fs-6">
+       <i class="fas fa-exclamation-circle me-1"></i>${urgency} URGENCY
+     </span>`;
+
+  // IPC Badges
+  const ipcContainer = document.getElementById('ipcBadgesContainer');
+  const ipcCards = document.getElementById('ipcDetailCards');
+  ipcContainer.innerHTML = '';
+  ipcCards.innerHTML = '';
+
+  (draft.ipc_sections || []).forEach(s => {
+    ipcContainer.innerHTML +=
+      `<span class="badge me-2 mb-2 py-2 px-3 fs-6" style="background:#1a3a5c">
+         IPC §${s.section} — ${s.offense}
+       </span>`;
+
+    ipcCards.innerHTML +=
+      `<div class="col-md-6">
+         <div class="card border-0 shadow-sm h-100">
+           <div class="card-body">
+             <h6 class="fw-bold text-primary mb-1">IPC Section ${s.section}</h6>
+             <p class="fw-semibold mb-1">${s.offense}</p>
+             <p class="text-muted small mb-2"><i class="fas fa-gavel me-1"></i>${s.punishment}</p>
+             <a href="/ipc/${s.section}" class="btn btn-sm btn-outline-primary" target="_blank">
+               <i class="fas fa-external-link-alt me-1"></i>View Full Details
+             </a>
+           </div>
+         </div>
+       </div>`;
+  });
+
+  if (!draft.ipc_sections || draft.ipc_sections.length === 0) {
+    ipcContainer.innerHTML = '<span class="text-muted small">IPC sections to be determined by investigating officer.</span>';
+  }
+
+  document.getElementById('narrativeEditor').value = draft.formatted_narrative || '';
+  document.getElementById('reliefEditor').value = draft.relief_sought || '';
+}
+
+function syncHiddenFields() {
+  document.getElementById('h_name').value     = document.getElementById('complainant_name').value;
+  document.getElementById('h_phone').value    = document.getElementById('complainant_phone').value;
+  document.getElementById('h_address').value  = document.getElementById('complainant_address').value;
+  document.getElementById('h_station').value  = document.getElementById('police_station').value;
+  document.getElementById('h_state').value    = document.getElementById('state').value;
+  document.getElementById('h_accused').value  = document.getElementById('accused_name').value;
+  document.getElementById('h_date').value     = document.getElementById('incident_date').value;
+  document.getElementById('h_location').value = document.getElementById('incident_location').value;
+  document.getElementById('h_subject').value  = currentDraft ? currentDraft.fir_subject : '';
+  document.getElementById('h_nature').value   = currentDraft ? currentDraft.nature_of_offense : '';
+  document.getElementById('h_narrative').value = document.getElementById('narrativeEditor').value;
+  document.getElementById('h_ipc').value      = currentDraft ? JSON.stringify(currentDraft.ipc_sections || []) : '[]';
+  document.getElementById('h_relief').value   = document.getElementById('reliefEditor').value;
+}
+
+function resetForm() {
+  document.getElementById('incident_description').value = '';
+  document.getElementById('draftSection').classList.add('d-none');
+  currentDraft = null;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+{% endblock %}

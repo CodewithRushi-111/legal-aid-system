@@ -1,0 +1,16 @@
+State,Crime_Type,Year,Crime_Count,IPC_Section
+Karnataka,Theft,2020,1500,379
+Karnataka,Murder,2020,300,302
+Maharashtra,Theft,2020,2000,379
+Maharashtra,Cheating,2021,800,420
+Delhi,Kidnapping,2021,600,363
+Tamil Nadu,Assault,2020,900,351
+Tamil Nadu,Theft,2021,1200,379
+Kerala,Rape,2020,150,376
+Kerala,Murder,2021,200,302
+Maharashtra,Murder,2020,450,302
+Delhi,Theft,2020,1800,379
+Delhi,Assault,2021,400,351
+Karnataka,Cheating,2021,600,420
+Tamil Nadu,Cheating,2020,500,420
+Maharashtra,Kidnapping,2020,350,363

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+database.db
+.DS_Store
+.vercel
+.env*.local
+
+.vercel

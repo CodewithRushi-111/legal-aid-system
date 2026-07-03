@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}IPC Prediction - Legal Aid System{% endblock %}
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white" style="padding: 25px;">
+                    <h2 class="mb-1"><i class="fas fa-search me-2"></i>IPC Section Predictor</h2>
+                    <p class="lead mb-0">Enter crime details to predict the relevant IPC section using our ML model</p>
+                </div>
+                <div class="card-body" style="padding: 30px;">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">State / Union Territory</label>
+                            <select class="form-select form-select-lg" name="state" required>
+                                <option value="">-- Select State --</option>
+                                {% for s in states %}
+                                <option value="{{ s }}">{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Crime Type</label>
+                            <select class="form-select form-select-lg" name="crime_type" required>
+                                <option value="">-- Select Crime Type --</option>
+                                {% for c in crime_types %}
+                                <option value="{{ c }}">{{ c }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Year</label>
+                                <input type="number" class="form-control form-control-lg" name="year"
+                                       value="{{ now_year }}" min="2000" max="2030" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Crime Count</label>
+                                <input type="number" class="form-control form-control-lg" name="crime_count"
+                                       placeholder="e.g. 500" min="1" required>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                            <a href="/dashboard" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-brain me-2"></i>Predict IPC Section
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-body text-center py-3">
+                    <p class="mb-2 text-muted">Need AI-powered legal advice instead?</p>
+                    <a href="/ai-advice" class="btn btn-success">
+                        <i class="fas fa-robot me-2"></i>Ask AI Legal Assistant
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

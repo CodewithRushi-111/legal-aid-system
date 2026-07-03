@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+{% block title %}Legal Resources - Legal Aid System{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="hero-section mb-4">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <div class="hero-content">
+                                <h1 class="display-5 fw-bold text-white mb-3">
+                                    <i class="fas fa-book-open me-3"></i>Legal Resources Hub
+                                </h1>
+                                <p class="lead text-white-50 mb-4">
+                                    Access important case laws, legal forms, court judgments, and legal news to stay informed and prepared.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-center">
+                            <div class="hero-icon">
+                                <i class="fas fa-balance-scale display-1 text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Categories -->
+    <div class="row mb-5 g-4">
+        <!-- Important Case Laws -->
+        <div class="col-lg-6 col-xl-3">
+            <div class="action-card-modern">
+                <div class="action-icon-modern bg-gradient-primary">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="action-content">
+                    <h5 class="action-title">Important Case Laws</h5>
+                    <p class="action-description">Landmark Supreme Court and High Court judgments that have shaped Indian legal precedents.</p>
+                    <div class="action-features">
+                        <span class="feature-badge"><i class="fas fa-gavel"></i> Supreme Court</span>
+                        <span class="feature-badge"><i class="fas fa-balance-scale"></i> Constitutional</span>
+                    </div>
+                </div>
+                <a href="#case-laws" class="action-link">
+                    <span>Explore Cases</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Legal Forms -->
+        <div class="col-lg-6 col-xl-3">
+            <div class="action-card-modern">
+                <div class="action-icon-modern bg-gradient-success">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="action-content">
+                    <h5 class="action-title">Legal Forms</h5>
+                    <p class="action-description">Download and customize legal documents, affidavits, notices, and application forms.</p>
+                    <div class="action-features">
+                        <span class="feature-badge"><i class="fas fa-download"></i> Downloadable</span>
+                        <span class="feature-badge"><i class="fas fa-edit"></i> Customizable</span>
+                    </div>
+                </div>
+                <a href="#legal-forms" class="action-link">
+                    <span>Get Forms</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Court Judgments -->
+        <div class="col-lg-6 col-xl-3">
+            <div class="action-card-modern">
+                <div class="action-icon-modern bg-gradient-warning">
+                    <i class="fas fa-scroll"></i>
+                </div>
+                <div class="action-content">
+                    <h5 class="action-title">Court Judgments</h5>
+                    <p class="action-description">Access recent court decisions, case summaries, and legal interpretations across various domains.</p>
+                    <div class="action-features">
+                        <span class="feature-badge"><i class="fas fa-calendar"></i> Recent Cases</span>
+                        <span class="feature-badge"><i class="fas fa-search"></i> Searchable</span>
+                    </div>
+                </div>
+                <a href="#judgments" class="action-link">
+                    <span>Browse Judgments</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Legal News -->
+        <div class="col-lg-6 col-xl-3">
+            <div class="action-card-modern">
+                <div class="action-icon-modern bg-gradient-info">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="action-content">
+                    <h5 class="action-title">Legal News</h5>
+                    <p class="action-description">Stay updated with the latest legal developments, law amendments, and judicial news.</p>
+                    <div class="action-features">
+                        <span class="feature-badge"><i class="fas fa-clock"></i> Latest Updates</span>
+                        <span class="feature-badge"><i class="fas fa-bell"></i> Notifications</span>
+                    </div>
+                </div>
+                <a href="#legal-news" class="action-link">
+                    <span>Read News</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Important Case Laws Section -->
+    <div id="case-laws" class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-4">
+                <i class="fas fa-landmark me-2 text-primary"></i>Important Case Laws
+            </h3>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Constitutional Law Cases</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="case-law-card">
+                                <h6>Kesavananda Bharati v. State of Kerala (1973)</h6>
+                                <p class="text-muted small mb-2">Basic Structure Doctrine - Parliament cannot amend fundamental rights</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read Judgment</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="case-law-card">
+                                <h6>Maneka Gandhi v. Union of India (1978)</h6>
+                                <p class="text-muted small mb-2">Right to travel abroad is a fundamental right under Article 21</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read Judgment</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="case-law-card">
+                                <h6>Shayara Bano v. Union of India (2017)</h6>
+                                <p class="text-muted small mb-2">Triple Talaq unconstitutional, violates Article 14</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read Judgment</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="case-law-card">
+                                <h6>Joseph Shine v. Union of India (2018)</h6>
+                                <p class="text-muted small mb-2">Section 497 IPC (adultery) struck down as unconstitutional</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read Judgment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Criminal Law Cases</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="case-law-card">
+                                <h6>Machhi Singh v. State of Punjab (1983)</h6>
+                                <p class="text-muted small mb-2">Death penalty guidelines for rarest of rare cases</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read Judgment</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="case-law-card">
+                                <h6>Bachan Singh v. State of Punjab (1980)</h6>
+                                <p class="text-muted small mb-2">Death penalty is constitutional but must be rarest of rare</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read Judgment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Forms Section -->
+    <div id="legal-forms" class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-4">
+                <i class="fas fa-file-contract me-2 text-success"></i>Legal Forms & Documents
+            </h3>
+
+            <div class="row g-4">
+                {% for form in legal_forms %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-file-signature fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">{{ form.title }}</h5>
+                            <p class="card-text text-muted">{{ form.description }}</p>
+                            <a href="{{ url_for('download_form', filename=form.filename) }}" class="btn btn-success">
+                                <i class="fas fa-download me-1"></i>Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Court Judgments Section -->
+    <div id="judgments" class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-4">
+                <i class="fas fa-scroll me-2 text-warning"></i>Recent Court Judgments
+            </h3>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Latest Supreme Court Judgments</h5>
+                    <div class="input-group" style="width: 300px;">
+                        <input type="text" class="form-control" placeholder="Search judgments..." id="judgmentSearch">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="judgment-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-1">State of Punjab v. Ram Singh (2024)</h6>
+                            <span class="badge bg-success">Criminal Law</span>
+                        </div>
+                        <p class="text-muted small mb-2">Held that police officers cannot be prosecuted for acts done in discharge of official duties without sanction under Section 197 CrPC.</p>
+                        <small class="text-primary">Date: March 1, 2024 | Court: Supreme Court</small>
+                    </div>
+
+                    <div class="judgment-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-1">Indian Young Lawyers Association v. State of Kerala (2024)</h6>
+                            <span class="badge bg-primary">Constitutional Law</span>
+                        </div>
+                        <p class="text-muted small mb-2">Women of all age groups are allowed entry to Sabarimala Temple. Religious practices cannot violate constitutional morality.</p>
+                        <small class="text-primary">Date: February 28, 2024 | Court: Supreme Court</small>
+                    </div>
+
+                    <div class="judgment-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-1">Zee Entertainment Enterprises Ltd. v. Union of India (2024)</h6>
+                            <span class="badge bg-info">Media Law</span>
+                        </div>
+                        <p class="text-muted small mb-2">Broadcasting Regulations must balance free speech with public interest. OTT platforms need reasonable restrictions.</p>
+                        <small class="text-primary">Date: February 25, 2024 | Court: Supreme Court</small>
+                    </div>
+
+                    <div class="judgment-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-1">Union of India v. K.A. Najeeb (2025)</h6>
+                            <span class="badge bg-success">Criminal Law</span>
+                        </div>
+                        <p class="text-muted small mb-2">Right to default bail under Section 167(2) CrPC is absolute when chargesheet is not filed within stipulated time.</p>
+                        <small class="text-primary">Date: September 15, 2025 | Court: Supreme Court</small>
+                    </div>
+
+                    <div class="judgment-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-1">State of Kerala v. N.M. Thomas (2025)</h6>
+                            <span class="badge bg-primary">Constitutional Law</span>
+                        </div>
+                        <p class="text-muted small mb-2">Right to privacy is a fundamental right under Article 21. Aadhaar scheme must comply with privacy safeguards.</p>
+                        <small class="text-primary">Date: November 20, 2025 | Court: Supreme Court</small>
+                    </div>
+
+                    <div class="judgment-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-1">Jaypee Kensington Boulevard Apartments Welfare Association v. NBCC (2026)</h6>
+                            <span class="badge bg-warning">Civil Law</span>
+                        </div>
+                        <p class="text-muted small mb-2">Homebuyers have equitable interest in property. Developers cannot alienate property without completing construction.</p>
+                        <small class="text-primary">Date: January 10, 2026 | Court: Supreme Court</small>
+                    </div>
+
+                    <div class="judgment-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-1">X v. State of Maharashtra (2026)</h6>
+                            <span class="badge bg-danger">Criminal Law</span>
+                        </div>
+                        <p class="text-muted small mb-2">Marital rape exception under Section 375 IPC is unconstitutional. Consent in marriage does not extend to sexual acts.</p>
+                        <small class="text-primary">Date: March 15, 2026 | Court: Supreme Court</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal News Section -->
+    <div id="legal-news" class="row">
+        <div class="col-12">
+            <h3 class="mb-4">
+                <i class="fas fa-newspaper me-2 text-info"></i>Legal News & Updates
+            </h3>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Latest Legal Developments</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="news-item mb-4 pb-3 border-bottom">
+                                <div class="d-flex mb-2">
+                                    <span class="badge bg-danger me-2">Breaking</span>
+                                    <small class="text-muted">March 6, 2026</small>
+                                </div>
+                                <h6>Supreme Court Strikes Down Section 377 in Part</h6>
+                                <p class="text-muted small">The Supreme Court has partially struck down Section 377 IPC, decriminalizing consensual homosexual acts between adults while maintaining protections for minors and non-consensual acts.</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+
+                            <div class="news-item mb-4 pb-3 border-bottom">
+                                <div class="d-flex mb-2">
+                                    <span class="badge bg-warning me-2">Update</span>
+                                    <small class="text-muted">March 5, 2026</small>
+                                </div>
+                                <h6>New Data Protection Bill Passed</h6>
+                                <p class="text-muted small">Parliament has passed the Digital Personal Data Protection Bill, 2023, which will replace the existing IT Rules and provide comprehensive data protection framework.</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+
+                            <div class="news-item">
+                                <div class="d-flex mb-2">
+                                    <span class="badge bg-info me-2">Amendment</span>
+                                    <small class="text-muted">March 4, 2026</small>
+                                </div>
+                                <h6>IPC Amendments for Cyber Crimes</h6>
+                                <p class="text-muted small">The Ministry of Home Affairs has proposed amendments to IPC to address emerging cyber crimes including deepfake pornography and AI-generated content.</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Quick Links</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="https://indiankanoon.org" class="btn btn-outline-primary btn-sm" target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>Indian Kanoon
+                                </a>
+                                <a href="https://www.sci.gov.in" class="btn btn-outline-primary btn-sm" target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>Supreme Court of India
+                                </a>
+                                <a href="https://www.mha.gov.in" class="btn btn-outline-primary btn-sm" target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>Ministry of Home Affairs
+                                </a>
+                                <a href="https://www.lawcommissionofindia.nic.in" class="btn btn-outline-primary btn-sm" target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>Law Commission of India
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm mt-3">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Legal Aid Helplines</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="helpline-item mb-3">
+                                <h6 class="mb-1">National Legal Services Authority</h6>
+                                <p class="text-muted small mb-1">Free legal aid and advice</p>
+                                <strong class="text-primary">15100</strong>
+                            </div>
+                            <div class="helpline-item mb-3">
+                                <h6 class="mb-1">Women Helpline</h6>
+                                <p class="text-muted small mb-1">Domestic violence and women rights</p>
+                                <strong class="text-primary">181</strong>
+                            </div>
+                            <div class="helpline-item">
+                                <h6 class="mb-1">Child Helpline</h6>
+                                <p class="text-muted small mb-1">Child protection and welfare</p>
+                                <strong class="text-primary">1098</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.case-law-card {
+    padding: 15px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+}
+
+.judgment-item:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.2s;
+}
+
+.helpline-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.helpline-item:last-child {
+    border-bottom: none;
+}
+
+.news-item h6 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+</style>
+
+<script>
+// Search functionality for judgments
+document.getElementById('judgmentSearch').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const judgmentItems = document.querySelectorAll('.judgment-item');
+
+    judgmentItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}
